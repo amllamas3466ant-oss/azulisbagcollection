@@ -1,0 +1,385 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap');
+
+/* =========================================================
+   AZULIS — AUTH PAGES (login.php / register.php)
+   1. Design tokens
+   2. Page layout
+   3. Left brand visual
+   4. Right panel
+   5. Header
+   6. Titles
+   7. Form fields
+   8. Options row
+   9. Buttons
+   10. Footer & terms
+   11. Register tweaks
+   12. Responsive
+   ========================================================= */
+
+/* ---------- 1. DESIGN TOKENS ---------- */
+:root {
+    --auth-ink: #111111;
+    --auth-muted: #666666;
+    --auth-soft: #999999;
+    --auth-accent: #9b665c;
+    --auth-line: rgba(17, 17, 17, 0.16);
+    --auth-focus: rgba(155, 102, 92, 0.12);
+    --auth-panel: #ffffff;
+    --auth-stage: #f6f3ee;
+    --auth-radius: 8px;
+    --auth-measure: 380px;
+    --auth-font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --auth-serif: 'Playfair Display', Georgia, serif;
+}
+
+/* ---------- 2. PAGE LAYOUT ---------- */
+.auth-page {
+    position: relative;
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 48% 52%;
+    background-color: var(--auth-panel);
+    font-family: var(--auth-font);
+    overflow-x: clip;
+}
+
+/* ---------- 3. LEFT BRAND VISUAL ---------- */
+.auth-page::before {
+    content: "";
+    grid-column: 1;
+    width: 100%;
+    height: 100%;
+    background-color: var(--auth-panel);
+    background-image: url("loginpic2.png");
+    background-blend-mode: multiply;
+    filter: brightness(1.04) contrast(1.04);
+    background-size: contain;
+    background-position: center center;
+    background-repeat: no-repeat;
+    padding: 48px;
+    box-sizing: border-box;
+    background-origin: content-box;
+}
+
+/* ---------- 4. RIGHT PANEL ---------- */
+.auth-content {
+    grid-column: 2;
+    width: 100%;
+    min-height: 100vh;
+    background: var(--auth-panel);
+    padding: 32px 8%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+/* ---------- 5. HEADER ---------- */
+.auth-header {
+    width: 100%;
+    max-width: var(--auth-measure);
+    margin: 0 auto 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+.logo img {
+    height: 44px;
+    width: auto;
+    max-width: 180px;
+    object-fit: contain;
+    display: block;
+}
+
+.back-home {
+    margin-left: auto;
+    color: var(--auth-muted);
+    text-decoration: none;
+    font: 500 13px var(--auth-font);
+    font-style: normal;
+    white-space: nowrap;
+    transition: color 0.2s ease;
+}
+
+.back-home:hover {
+    color: var(--auth-accent);
+}
+
+/* ---------- 6. TITLES ---------- */
+.auth-title {
+    width: 100%;
+    max-width: var(--auth-measure);
+    font-family: var(--auth-serif);
+    font-size: clamp(32px, 2.8vw, 40px);
+    font-weight: 500;
+    color: var(--auth-ink);
+    text-align: left;
+    margin: 0 auto 8px;
+}
+
+.auth-subtitle {
+    width: 100%;
+    max-width: var(--auth-measure);
+    text-align: left;
+    color: var(--auth-muted);
+    margin: 0 auto 24px;
+    font: 400 14.5px/1.5 var(--auth-font);
+    font-style: normal;
+}
+
+/* ---------- 7. FORM FIELDS ---------- */
+.auth-form {
+    width: 100%;
+    max-width: var(--auth-measure);
+    margin: 0 auto;
+    font-style: normal;
+    box-sizing: border-box;
+}
+
+.auth-form label {
+    display: block;
+    font: 600 12.5px var(--auth-font);
+    font-style: normal;
+    color: #222222;
+    margin: 16px 0 6px;
+}
+
+.auth-form input[type="text"],
+.auth-form input[type="email"],
+.auth-form input[type="password"] {
+    width: 100%;
+    height: 44px;
+    padding: 0 14px;
+    border: 1px solid var(--auth-line);
+    border-radius: var(--auth-radius);
+    background: var(--auth-panel);
+    color: var(--auth-ink);
+    font: 400 14px var(--auth-font);
+    box-sizing: border-box;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.auth-form input:focus {
+    outline: none;
+    border-color: var(--auth-accent);
+    box-shadow: 0 0 0 3px var(--auth-focus);
+}
+
+.auth-form input:-webkit-autofill,
+.auth-form input:-webkit-autofill:hover,
+.auth-form input:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0 1000px var(--auth-panel) inset;
+    -webkit-text-fill-color: var(--auth-ink);
+    transition: background-color 5000s ease-in-out 0s;
+}
+
+/* Optional wrapper if you move the eye toggle inside the password input */
+.password-field {
+    position: relative;
+}
+
+.password-field input {
+    padding-right: 44px;
+}
+
+.password-field .toggle-password {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
+    margin: 0;
+    padding: 4px;
+    border: 0;
+    background: transparent;
+}
+
+/* Fallback for your current show-password markup */
+.auth-form label[for*="show"],
+.auth-form .show-password,
+.auth-form .toggle-password {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 8px 0 0;
+    font: 500 12.5px var(--auth-font);
+    font-style: normal;
+    color: var(--auth-muted);
+    cursor: pointer;
+    user-select: none;
+}
+
+.auth-form label[for*="show"]:hover,
+.auth-form .show-password:hover,
+.auth-form .toggle-password:hover {
+    color: var(--auth-accent);
+}
+
+/* ---------- 8. OPTIONS ROW ---------- */
+.form-options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 16px 0 22px;
+    font: 400 13px var(--auth-font);
+    font-style: normal;
+    color: #444444;
+}
+
+.form-options label,
+.terms label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font-weight: 400;
+    font-style: normal;
+    cursor: pointer;
+}
+
+.form-options input[type="checkbox"],
+.terms input[type="checkbox"] {
+    accent-color: var(--auth-accent);
+    width: 15px;
+    height: 15px;
+    cursor: pointer;
+}
+
+.auth-form a {
+    color: var(--auth-accent);
+    text-decoration: none;
+    font-weight: 600;
+    font-style: normal;
+    transition: color 0.2s ease;
+}
+
+.auth-form a:hover {
+    text-decoration: underline;
+}
+
+/* ---------- 9. BUTTONS ---------- */
+.auth-button {
+    width: 100%;
+    height: 44px;
+    padding: 0 16px;
+    background: var(--auth-ink);
+    color: #ffffff;
+    border: none;
+    border-radius: var(--auth-radius);
+    cursor: pointer;
+    font: 600 13px var(--auth-font);
+    text-transform: uppercase;
+    letter-spacing: 1.4px;
+    box-sizing: border-box;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.auth-button:hover {
+    background: var(--auth-accent);
+}
+
+.auth-button:active {
+    transform: scale(0.99);
+}
+
+/* ---------- 10. FOOTER & TERMS ---------- */
+.auth-footer {
+    width: 100%;
+    max-width: var(--auth-measure);
+    text-align: center;
+    margin: 26px auto 0;
+    font: 400 13.5px var(--auth-font);
+    color: #555555;
+}
+
+.auth-footer a {
+    color: var(--auth-accent);
+    font-weight: 600;
+    text-decoration: none;
+    margin-left: 5px;
+}
+
+.auth-footer a:hover {
+    text-decoration: underline;
+}
+
+.terms {
+    margin: 18px 0;
+    font: 400 12.5px var(--auth-font);
+    color: #555555;
+}
+
+/* ---------- 11. REGISTER TWEAKS ---------- */
+.register-page .auth-header {
+    margin-bottom: 24px;
+}
+
+.register-page .auth-subtitle {
+    margin-bottom: 18px;
+}
+
+.register-page .auth-form label {
+    margin-top: 12px;
+}
+
+.register-page .auth-footer {
+    margin-top: 20px;
+}
+
+/* ---------- 12. RESPONSIVE ---------- */
+@media (max-width: 900px) {
+    .auth-page {
+        grid-template-columns: 1fr;
+        background-color: var(--auth-panel);
+        overflow: visible;
+    }
+
+    .auth-page::before {
+        display: none;
+    }
+
+    .auth-content {
+        grid-column: 1;
+        padding: 32px 6% 50px;
+    }
+
+    .auth-header {
+        margin-bottom: 32px;
+    }
+
+    .logo {
+        display: inline-flex;
+    }
+}
+
+/* Kill inherited italics from global stylesheets or <i>/<em> tags */
+.auth-page,
+.auth-page i,
+.auth-page em,
+.auth-page input::placeholder {
+    font-style: normal;
+}
+
+/* Hide the small right-column logo on desktop while loginpic2.png still has it */
+.logo {
+    display: none;
+}
+
+@media (max-width: 900px) {
+    .logo {
+        display: inline-flex;
+    }
+
+    .logo img {
+        height: 56px;
+    }
+}

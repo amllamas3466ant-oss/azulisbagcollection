@@ -1,0 +1,315 @@
+.admin-account-page {
+	min-height: 100vh;
+	display: flex;
+	flex-direction: column;
+	background: #f5f3ef;
+	color: #1a1a1a;
+}
+
+.admin-account-main {
+	width: 100%;
+	max-width: 1120px;
+	flex: 1 0 auto;
+	margin: 0 auto;
+	padding: 132px 28px 56px;
+}
+
+.admin-account-content { max-width: 720px; margin: 0 auto; }
+
+.admin-account-heading { margin-bottom: 25px; }
+
+.admin-account-heading .eyebrow {
+	margin-bottom: 9px;
+	color: #8c584e;
+	font: 700 10px Arial, sans-serif;
+	letter-spacing: 1.8px;
+	text-transform: uppercase;
+}
+
+.admin-account-heading h1 {
+	margin: 0 0 8px;
+	color: #1a1a1a;
+	font: 400 clamp(30px, 3.2vw, 40px)/1.15 Georgia, serif;
+}
+
+.admin-account-heading > p:last-child {
+	color: #716b63;
+	font: 13px/1.6 Arial, sans-serif;
+}
+
+.admin-account-page .form-alert {
+	max-width: 720px;
+	margin: 0 auto 14px;
+}
+
+.admin-account-page .form-alert ul {
+	margin: 0;
+	padding-left: 18px;
+}
+
+.admin-account-card {
+	width: 100%;
+	padding: 30px 32px 32px;
+	border: 1px solid #eae5dd;
+	border-radius: 14px;
+	background: #fff;
+	box-shadow: 0 8px 26px rgba(26, 26, 26, 0.035);
+}
+
+.admin-account-card-head {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 20px;
+	padding-bottom: 22px;
+	border-bottom: 1px solid #f0ece6;
+}
+
+.admin-account-title-row {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 11px;
+	margin-bottom: 7px;
+}
+
+.admin-account-title-row h2 {
+	margin: 0;
+	color: #25231f;
+	font: 400 24px/1.2 Georgia, serif;
+}
+
+.admin-role-pill {
+	padding: 5px 9px;
+	border: 1px solid #ebe4da;
+	border-radius: 999px;
+	background: #faf8f5;
+	color: #76534d;
+	font: 700 9px Arial, sans-serif;
+	letter-spacing: 0.7px;
+	text-transform: uppercase;
+}
+
+.admin-account-card-head p {
+	color: #777169;
+	font: 12px/1.6 Arial, sans-serif;
+}
+
+.admin-account-edit-toggle {
+	flex: 0 0 auto;
+	min-height: 38px;
+	padding: 10px 15px;
+	border: 1px solid #181818;
+	border-radius: 8px;
+	background: #181818;
+	color: #fff;
+	font: 700 10px Arial, sans-serif;
+	letter-spacing: 1px;
+	text-transform: uppercase;
+	cursor: pointer;
+	transition: background-color 150ms ease, transform 150ms ease;
+}
+
+.admin-account-edit-toggle:hover { background: #333; transform: translateY(-1px); }
+.admin-account-edit-toggle:focus-visible { outline: 2px solid #9b665c; outline-offset: 3px; }
+
+.admin-account-state {
+	max-height: 1800px;
+	overflow: hidden;
+	opacity: 1;
+	transform: translateY(0);
+	transition: max-height 240ms ease, opacity 180ms ease, transform 180ms ease, padding-top 240ms ease;
+}
+
+.admin-account-state.is-collapsed {
+	max-height: 0;
+	padding-top: 0;
+	opacity: 0;
+	transform: translateY(-6px);
+	pointer-events: none;
+}
+
+.admin-account-state[hidden] { display: none; }
+
+.admin-account-view { padding-top: 2px; }
+
+.admin-account-page .admin-details {
+	display: block;
+	max-width: none;
+	margin: 0;
+}
+
+.admin-account-page .admin-details > div {
+	display: grid;
+	grid-template-columns: minmax(150px, 0.75fr) minmax(0, 1.25fr);
+	align-items: start;
+	gap: 22px;
+	padding: 19px 0;
+	border-bottom: 1px solid #f0ece6;
+}
+
+.admin-account-page .admin-details > div:last-child { border-bottom: 0; }
+
+.admin-account-page .admin-details dt {
+	margin: 3px 0 0;
+	color: #777169;
+	font: 700 10px Arial, sans-serif;
+	letter-spacing: 1px;
+	text-transform: uppercase;
+}
+
+.admin-account-page .admin-details dd {
+	min-width: 0;
+	margin: 0;
+	color: #25231f;
+	font: 400 16px/1.5 Georgia, serif;
+	overflow-wrap: anywhere;
+}
+
+.admin-password-detail {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.admin-account-page .admin-details .admin-password-mask {
+	color: #514c45;
+	font: 15px/1 Arial, sans-serif;
+	letter-spacing: 2px;
+}
+
+.admin-password-note {
+	color: #89837a;
+	font: 11px/1.5 Arial, sans-serif;
+	letter-spacing: 0;
+}
+
+.admin-account-edit { padding-top: 22px; }
+
+.admin-account-form { max-width: none; }
+
+.admin-account-fields {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 17px 18px;
+}
+
+.admin-account-field {
+	display: flex;
+	min-width: 0;
+	flex-direction: column;
+	gap: 7px;
+}
+
+.admin-account-field label {
+	margin: 0;
+	color: #514c45;
+	font: 700 10px Arial, sans-serif;
+	letter-spacing: 0.8px;
+	text-transform: uppercase;
+}
+
+.admin-account-field label span {
+	color: #928b82;
+	font-weight: 400;
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+.admin-account-field input {
+	width: 100%;
+	min-height: 45px;
+	padding: 11px 12px;
+	border: 1px solid #dcd6cd;
+	border-radius: 8px;
+	background: #fff;
+	color: #25231f;
+	font: 13px Arial, sans-serif;
+	transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.admin-account-field input:focus {
+	outline: none;
+	border-color: #1a1a1a;
+	box-shadow: 0 0 0 3px rgba(26, 26, 26, 0.08);
+}
+
+.admin-account-field input::placeholder { color: #a49e95; }
+
+.admin-account-hint {
+	color: #89837a;
+	font: 11px/1.5 Arial, sans-serif;
+}
+
+.admin-account-form-note {
+	grid-column: 1 / -1;
+	margin-top: -5px;
+	color: #777169;
+	font: 11px/1.5 Arial, sans-serif;
+}
+
+.admin-account-form-actions {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin-top: 22px;
+	padding-top: 18px;
+	border-top: 1px solid #f0ece6;
+}
+
+.admin-account-form-actions button {
+	min-height: 42px;
+	margin: 0;
+	padding: 11px 17px;
+	border-radius: 8px;
+	font: 700 10px Arial, sans-serif;
+	letter-spacing: 0.8px;
+	text-transform: uppercase;
+	cursor: pointer;
+	transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease;
+}
+
+.admin-account-save {
+	border: 1px solid #181818;
+	background: #181818;
+	color: #fff;
+}
+
+.admin-account-save:hover { background: #333; }
+
+.admin-account-cancel {
+	border: 1px solid #e5e0d8;
+	background: #fff;
+	color: #514c45;
+}
+
+.admin-account-cancel:hover { border-color: #c7b9aa; background: #faf8f5; }
+
+.admin-account-footer {
+	min-height: 58px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	margin-top: auto;
+	padding: 14px 24px;
+	border-top: 1px solid #e5e0d8;
+	background: #f5f3ef;
+	color: #777169;
+}
+
+.admin-account-footer p { font: 11px Arial, sans-serif; letter-spacing: 0.2px; }
+
+@media (max-width: 700px) {
+	.admin-account-main { padding: 150px 20px 42px; }
+}
+
+@media (max-width: 520px) {
+	.admin-account-main { padding-right: 16px; padding-left: 16px; }
+	.admin-account-card { padding: 22px 18px; }
+	.admin-account-card-head { align-items: flex-start; flex-direction: column; gap: 16px; }
+	.admin-account-title-row h2 { font-size: 22px; }
+	.admin-account-page .admin-details > div { grid-template-columns: 1fr; gap: 7px; padding: 16px 0; }
+	.admin-account-fields { grid-template-columns: minmax(0, 1fr); gap: 15px; }
+	.admin-account-form-note { grid-column: auto; margin-top: 0; }
+	.admin-account-form-actions { gap: 9px; }
+}

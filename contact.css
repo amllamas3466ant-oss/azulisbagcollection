@@ -1,0 +1,246 @@
+/* =========================================
+   3. CONTACT HERO BANNER
+   ========================================= */
+.contact-hero {
+	min-height: 410px;
+	display: flex;
+	align-items: center;
+	padding: 55px 8%;
+	background-color: #f3f1ed;
+	background-image:
+		linear-gradient(
+			to bottom,
+			rgba(243, 241, 237, 0) 75%,
+			rgba(243, 241, 237, 0.414) 100%
+		),
+		linear-gradient(
+			to right,
+			rgba(243, 241, 237, 0) 0%,
+			rgba(243, 241, 237, 0) 45%,
+			rgba(243, 241, 237, 0) 75%,
+			rgba(243, 241, 237, 0) 100%
+		),
+		url("blackhandbag.jpg");
+	background-size: cover;
+	background-position: right center;
+	background-repeat: no-repeat;
+}
+
+
+.hero-text {
+	max-width: 540px;
+}
+
+.eyebrow {
+	color: #9b665c;
+	font-family: Arial, sans-serif;
+	font-size: 12px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 2.5px;
+	margin-bottom: 10px;
+}
+
+.contact-hero h1 {
+	font-size: clamp(38px, 4.8vw, 58px);
+	font-weight: normal;
+	line-height: 1.1;
+	margin-bottom: 10px;
+}
+
+.hero-subtitle {
+	font-size: 20px;
+	font-style: italic;
+	color: #333;
+	margin-bottom: 14px;
+}
+
+.hero-description {
+	font-family: Arial, sans-serif;
+	font-size: 15px;
+	color: #555;
+	line-height: 1.75;
+}
+
+/* =========================================
+   4. CONTACT LAYOUT & DETAILS
+   ========================================= */
+.contact-section {
+	max-width: 1240px;
+	margin: 0 auto;
+	padding: 60px 6% 80px;
+	display: grid;
+	grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr);
+	gap: 48px;
+	align-items: start;
+	background: #f3f1ed;
+}
+
+.contact-item {
+	display: flex;
+	gap: 16px;
+	align-items: flex-start;
+	padding: 18px 0;
+	border-bottom: 1px solid rgba(17, 17, 17, 0.08);
+}
+
+.contact-item:first-child {
+	padding-top: 0;
+}
+
+.contact-item:last-of-type {
+	border-bottom: none;
+}
+
+.contact-icon {
+	width: 44px;
+	height: 44px;
+	flex-shrink: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 50%;
+	background: rgba(155, 102, 92, 0.14);
+	color: #9b665c;
+	font-size: 16px;
+}
+
+.contact-item h3 {
+	font-size: 18px;
+	font-weight: normal;
+	margin-bottom: 5px;
+}
+
+.contact-item p,
+.contact-item a {
+	font-family: Arial, sans-serif;
+	font-size: 14px;
+	line-height: 1.65;
+	color: #555;
+	text-decoration: none;
+	overflow-wrap: anywhere;
+	transition: 0.25s;
+}
+
+.contact-item a:hover {
+	color: #9b665c;
+}
+
+/* Social Links */
+.social-section {
+	margin-top: 18px;
+	padding-top: 18px;
+	border-top: 1px solid rgba(17, 17, 17, 0.08);
+}
+
+.social-section h3 {
+	font-size: 18px;
+	font-weight: normal;
+	margin-bottom: 14px;
+}
+
+.social-links {
+	display: flex;
+	gap: 12px;
+	align-items: center;
+}
+
+.social-links a {
+	width: 38px;
+	height: 38px;
+	border-radius: 50%;
+	border: 1px solid rgba(17, 17, 17, 0.15);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	color: #111;
+	font-size: 16px;
+	text-decoration: none;
+	cursor: pointer;
+	transition: 0.3s;
+}
+
+.social-links a:hover {
+	background: #9b665c;
+	border-color: #9b665c;
+	color: #fff;
+	transform: translateY(-3px);
+}
+
+/* =========================================
+   5. GOOGLE MAP
+   ========================================= */
+.map-container {
+	width: 100%;
+	height: 430px;
+	overflow: hidden;
+	border: 1px solid rgba(17, 17, 17, 0.08);
+	border-radius: 14px;
+	box-shadow: 0 10px 30px rgba(17, 17, 17, 0.04);
+}
+
+.map-container iframe {
+	width: 100%;
+	height: 100%;
+	border: 0;
+	display: block;
+}
+
+/* =========================================
+   8. RESPONSIVE MEDIA QUERIES
+   ========================================= */
+/* Tablet Layout */
+@media (max-width: 1050px) {
+	.contact-hero {
+		padding: 45px 5%;
+	}
+
+	.contact-section {
+		grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+		padding: 45px 5% 65px;
+		gap: 30px;
+	}
+
+	.map-container {
+		grid-column: auto;
+		height: 340px;
+	}
+
+}
+
+/* Mobile Layout */
+@media (max-width: 600px) {
+	.contact-hero {
+		min-height: 290px;
+		padding: 35px 20px;
+		background-image:
+			linear-gradient(90deg, rgba(243, 241, 237, 0.82) 0%, rgba(243, 241, 237, 0.68) 55%, rgba(243, 241, 237, 0.42) 100%),
+			linear-gradient(
+				to bottom,
+				rgba(243, 241, 237, 0) 75%,
+				rgba(243, 241, 237, 0.414) 100%
+			),
+			url("blackhandbag.jpg");
+		background-position: center, center, 70% center;
+	}
+
+	.contact-hero h1 {
+		font-size: 38px;
+	}
+
+	.hero-description {
+		font-size: 14px;
+	}
+
+	.contact-section {
+		grid-template-columns: 1fr;
+		padding: 35px 20px 55px;
+		gap: 30px;
+	}
+
+	.map-container {
+		grid-column: auto;
+		height: 300px;
+	}
+
+}
